@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+
+body {
+  background: linear-gradient(135deg, #232526, #5a3f8c 90%);
+  min-height: 100vh;
+  margin: 0;
+  font-family: 'Orbitron', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.game-container {
+  background: rgba(33,33,60,0.91);
+  padding: 2em 3em;
+  border-radius: 24px;
+  box-shadow: 0 8px 46px 5px rgba(92, 50, 135, 0.55);
+  margin-top: 3em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 340px;
+}
+
+h1 {
+  letter-spacing: 3.5px;
+  margin-bottom: 8px;
+  font-size: 2em;
+  color: #f8e605;
+  text-shadow: 2px 3px 12px #533e95;
+}
+
+.mode-selector button {
+  background: #eeeeee;
+  border: none;
+  padding: 12px 28px;
+  margin: 0 10px 25px 10px;
+  border-radius: 13px;
+  font-size: 1em;
+  font-weight: bold;
+  color: #5a3f8c;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.12s;
+}
+.mode-selector button:hover { background: #f8e605; transform: translateY(-2px) scale(1.04); }
+
+.status {
+  color: #f0e9fd;
+  font-size: 1.16em;
+  margin-bottom: 13px;
+  min-height: 1.5em;
+  letter-spacing: 1px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 84px);
+  grid-template-rows: repeat(3, 84px);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.cell {
+  width: 82px;
+  height: 82px;
+  background: linear-gradient(145deg, #4b215b 76%, #3c2d64 100%);
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.4em;
+  color: #f8e605;
+  font-weight: bold;
+  box-shadow: 0 4px 16px 1px rgba(146, 85, 235, 0.22);
+  cursor: pointer;
+  transition: background 0.25s, box-shadow 0.12s;
+  user-select: none;
+}
+.cell:hover {
+  background: #554793;
+  box-shadow: 0 2px 6px 2px #cab4f8;
+}
+
+.cell.win {
+  background: linear-gradient(135deg, #f8e605 60%, #f83e05 120%);
+  color: #2e0939;
+  animation: winpulse 1.2s infinite alternate;
+}
+@keyframes winpulse {
+  0% { box-shadow: 0 0 10px 0 #f8e605; }
+  100% { box-shadow: 0 0 22px 4px #f83e05; }
+}
+
+#reset {
+  background: none;
+  border: 2px solid #f8e605;
+  padding: 10px 30px;
+  font-size: 1em;
+  color: #f8e605;
+  border-radius: 13px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.2s, color 0.15s;
+}
+#reset:hover { background: #f8e605; color: #2e0939; }
+
+footer {
+  color: #bbb2e7;
+  margin: 40px 0 0 0;
+  letter-spacing: 2px;
+  text-align: center;
+  font-size: 0.96em;
+}
